@@ -1,6 +1,6 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Дожить до зарплаты · Персик 0.3</title><style>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Дожить до зарплаты · Персик 0.4</title><style>
 *{box-sizing:border-box}body{margin:0;background:#19192d;color:#fff0d6;font:15px/1.45 system-ui}main{max-width:970px;margin:4vh auto;padding:16px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:clamp(20px,4vw,32px);letter-spacing:-1px;margin:0}small,label{color:#c3bad3;font-size:13px}label{color:#ffc474;font-weight:bold;letter-spacing:1px}button{background:#393652;color:inherit;font:inherit;border:1px solid #575372;border-radius:11px;padding:10px;cursor:pointer}button:hover,.on{background:#ffd085;color:#282236}button:hover small,.on small{color:#43304b}button:disabled{opacity:.55;pointer-events:none}nav{margin:16px 0}nav button{flex:1;font-size:14px;padding:9px 3px}article{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}section{background:#29283f;border:1px solid #45415d;border-radius:18px;padding:18px}canvas{width:100%;image-rendering:pixelated;border-radius:10px;display:block;margin:16px 0 0}.money{color:#9fe0bb;font-weight:850;font-size:26px}progress{width:100%;height:9px;accent-color:#ffc474}.stats{display:flex;gap:9px;margin-top:12px}.stats div{flex:1;font-size:12px}.stats b{float:right}aside{background:#201f34;padding:11px;border-radius:9px;color:#edcda3;font-size:13px;margin:9px 0}h2{font-size:23px;margin:7px 0}p{margin:6px 0 12px}.pick{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 15px}.pick small{display:block;margin-top:3px}summary{cursor:pointer}details{margin-top:12px}hr{border:0;border-top:1px solid #534960} @media(max-width:720px){article{display:block}section{padding:12px;margin-bottom:10px}main{margin:0 auto;padding:10px}canvas{max-height:145px}nav{margin:9px 0;gap:4px}nav button{font-size:12px}.pick{padding:9px}aside{margin:5px 0}h2{font-size:20px}}
-body{background:radial-gradient(ellipse at 30% 10%,#38304e,#161727 80%);min-height:100vh}main{max-width:1020px;margin:0 auto;padding-top:6vh}section{box-shadow:0 12px 30px #10112244;background:#26253d}button{transition:.16s;min-height:42px;font-weight:600}button:hover{transform:translateY(-2px)}.pick{border-bottom:3px solid #141429;padding:15px;margin-top:11px}.pick small{font-weight:400}.hot{background:#ffbb74;color:#2d2038}.hot small{color:#49354b}.mode span{font:bold 36px monospace;float:right;opacity:.5}.mode strong{display:block;margin-top:13px;font-size:13px}.mode b{font-size:19px}.mode{padding:20px;margin-bottom:15px}h2{font-size:26px;letter-spacing:-.7px}aside{padding:14px;line-height:1.55}.home #controls,.home nav{display:none}.home header{margin-bottom:26px}.home h1{font-size:clamp(28px,5vw,47px)}.home article{grid-template-columns:1.1fr 1fr}.home #hud{padding:0;border:none;overflow:hidden}.home canvas,#poster{margin:0}.home aside{margin:0;font-size:15px}#actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#actions button{flex:auto;font-size:13px}#msg{color:#99e3ba}#controls{display:flex;gap:6px}label{font-size:11px}progress{height:12px}summary{font-size:14px} @media(max-width:720px){main{padding-top:12px}#poster{max-height:none}#controls{flex-direction:column}#controls button{font-size:12px;padding:4px 9px;min-height:32px}.home header{margin-bottom:12px}.home canvas{max-height:none}.pick{padding:11px}h2{font-size:21px}.stats div{font-size:11px}aside{padding:9px}}</style><main><header><div><label>ПЕРСИК ТОЖЕ ХОЧЕТ ЕСТЬ · 0.3</label><h1>Дожить до зарплаты</h1></div><div id=controls><button onclick="menu()">Режимы</button> <button id=reset onclick="if(confirm('Заменить текущую партию?'))start()">↻ Заново</button></div></header><nav id=tabs></nav><article><section id=hud></section><section id=panel></section></article></main><script>
+body{background:radial-gradient(ellipse at 30% 10%,#38304e,#161727 80%);min-height:100vh}main{max-width:1020px;margin:0 auto;padding-top:6vh}section{box-shadow:0 12px 30px #10112244;background:#26253d}button{transition:.16s;min-height:42px;font-weight:600}button:hover{transform:translateY(-2px)}.pick{border-bottom:3px solid #141429;padding:15px;margin-top:11px}.pick small{font-weight:400}.hot{background:#ffbb74;color:#2d2038}.hot small{color:#49354b}.mode span{font:bold 36px monospace;float:right;opacity:.5}.mode strong{display:block;margin-top:13px;font-size:13px}.mode b{font-size:19px}.mode{padding:20px;margin-bottom:15px}h2{font-size:26px;letter-spacing:-.7px}aside{padding:14px;line-height:1.55}.home #controls,.home nav{display:none}.home header{margin-bottom:26px}.home h1{font-size:clamp(28px,5vw,47px)}.home article{grid-template-columns:1.1fr 1fr}.home #hud{padding:0;border:none;overflow:hidden}.home canvas,#poster{margin:0}.home aside{margin:0;font-size:15px}#actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#actions button{flex:auto;font-size:13px}#msg{color:#99e3ba}#controls{display:flex;gap:6px}label{font-size:11px}progress{height:12px}summary{font-size:14px} @media(max-width:720px){main{padding-top:12px}#poster{max-height:none}#controls{flex-direction:column}#controls button{font-size:12px;padding:4px 9px;min-height:32px}.home header{margin-bottom:12px}.home canvas{max-height:none}.pick{padding:11px}h2{font-size:21px}.stats div{font-size:11px}aside{padding:9px}}#room{max-height:none;cursor:pointer;margin:0}#hud{background:#211d36;border:2px solid #66517a}.apt{position:relative;margin:10px 0;border-radius:12px;overflow:hidden}#clock{position:absolute;top:3%;left:2%;font-size:12px;color:#ffda8b;pointer-events:none}.things{display:flex;gap:4px}.things button{font-size:clamp(10px,2.7vw,12px);padding:4px;flex:auto;background:#443257;color:#ffe8bc}.things button:hover{background:#815049}#hint{font-size:13px;color:#ffd69a;padding:8px 0}#hint button{margin-top:5px;font-size:13px}.home #hud{padding:10px}.home #hud>label{display:none}#sound{margin-left:auto;white-space:nowrap;color:#ffe0a6;background:#30253c}h1,h2,.mode b{font-family:Georgia,serif;color:#ffda91}.mode.hot b,.mode:hover b{color:#442433}.pick{border-radius:6px;border:2px solid #70528a;background:linear-gradient(110deg,#3b2b50,#30233b);color:#fff3ce}.pick:is(:hover,.hot){color:#382035;border-color:#ffc457;background:linear-gradient(120deg,#ffdc89,#f19c50)}.stats{margin-top:4px}.home .mode{padding:22px 15px}main{padding-top:2vh}@media(max-width:720px){header{flex-wrap:wrap}header>div:first-child{width:100%}#controls{flex-direction:row}#sound{margin:0;min-height:32px;padding:4px 8px}header{gap:4px}#hud{padding:8px}#room{max-width:400px;margin:auto}.apt{margin:4px auto;max-width:400px}#clock{font-size:10px}#hint{padding:4px 0}#hud aside{margin:3px 0;padding:5px}main{padding-top:8px}.home h1{font-size:26px}#panel .pick{margin-top:6px}} </style><main><header><div><label>ПЕРСИК ТОЖЕ ХОЧЕТ ЕСТЬ · 0.4</label><h1>Дожить до зарплаты</h1></div><button id=sound onclick="toggleAudio()">♫ Звук</button><div id=controls><button onclick="menu()">Режимы</button> <button id=reset onclick="if(confirm('Заменить текущую партию?'))start()">↻ Заново</button></div></header><nav id=tabs></nav><article><section id=hud></section><section id=panel></section></article></main><script>
 const items=[['Мультиварка',1350,'Домашняя еда дешевле на 85 ₽'],['Велосипед',1650,'Курьер +135 ₽, на 4 меньше потерь здоровья'],['Ноутбук',1500,'Фриланс приносит ещё 310 ₽ даже при простое'],['Инструменты',790,'Особые решения при поломках и ремонте'],['Проездной',1100,'Быт дешевле на 60 ₽ со следующего утра'],['Когтеточка',690,'Отдых даёт ещё 4 настроения']]
 const A=(n,b=0,h=0,m=0,f=0,q='',delay=2)=>({n,b,h,m,f,q,delay})
 const stories={
@@ -76,11 +76,11 @@ return [wins,Math.round(total/(wins||1))]})}
 const $=id=>document.getElementById(id),rub=x=>x.toLocaleString('ru')+' ₽'
 let s,page=0
 function start(){enter(fast,true)}
-function show(p=page){
+function show(p=page){choice=-1;
 document.body.classList.remove('home');page=p;try{localStorage.setItem(fast?'persik3':'persik30',JSON.stringify(s))}catch{}
 $('tabs').innerHTML=(fast?['Игра','Дневник']:['Игра','Магазин','Дневник','Баланс']).map((x,j)=>{let i=fast?j*2:j;return '<button class="'+(p===i?'on':'')+'" onclick="show('+i+')">'+x+'</button>'}).join('')
 let left=31-s.d,limit=fast?3:30
-$('hud').innerHTML='<div class=line><b>День '+s.d+' / '+limit+'</b><span class=money>'+rub(s.b)+'</span></div><progress max='+limit+' value='+s.d+'></progress><div class=stats>'+['Здоровье','Настроение','Сытость'].map((n,i)=>{let v=[s.h,s.m,s.f][i];return '<div>'+n+' <b>'+v+'</b><progress style="accent-color:'+['#ff8985','#ffd780','#8ed8ac'][i]+'" max=100 value='+v+'></progress></div>'}).join('')+'</div><canvas id=room width=180 height=78></canvas><aside>Персик · '+(s.b<0?'До ночи надо выйти в плюс!':s.f<30?'Мой корм не трогай.':s.m<30?'Срочно гладь меня!':['Я тоже фрилансер. Сплю по заказу.','На корме не экономим. Это инвестиция.','Я проверил пакет. Там больше ничего.','Не буди меня до аванса.'][s.d%4])+'</aside><small>'+ (fast?'Нужны баланс ≥ 0, здоровье и настроение выше нуля. В финале спишут 640 ₽ за свет.':s.d<28?'Следующий счёт в день '+(7*(1+Math.floor(s.d/7)))+' · 740–1 540 ₽':'Все недельные счета оплачены')+'</small>'+(s.queue.length?'<aside>'+s.queue.map(x=>'↳ День '+x.day+' · '+stories[x.id][0]).join('<br>')+'</aside>':'')+'<details><summary>Последние действия</summary>'+s.log.slice(0,5).join('<br>')+'</details>'
+$('hud').innerHTML='<div class=line><b>День '+s.d+' / '+limit+'</b><span class=money>'+rub(s.b)+'</span></div><progress max='+limit+' value='+s.d+'></progress><div class=stats>'+['Здоровье','Настроение','Сытость'].map((n,i)=>{let v=[s.h,s.m,s.f][i];return '<div>'+n+' <b>'+v+'</b><progress style="accent-color:'+['#ff8985','#ffd780','#8ed8ac'][i]+'" max=100 value='+v+'></progress></div>'}).join('')+'</div>'+scene+'<aside>Персик · '+(s.b<0?'До ночи надо выйти в плюс!':s.f<30?'Мой корм не трогай.':s.m<30?'Срочно гладь меня!':['Я тоже фрилансер. Сплю по заказу.','На корме не экономим. Это инвестиция.','Я проверил пакет. Там больше ничего.','Не буди меня до аванса.'][s.d%4])+'</aside><small>'+ (fast?'Нужны баланс ≥ 0, здоровье и настроение выше нуля. В финале спишут 640 ₽ за свет.':s.d<28?'Следующий счёт в день '+(7*(1+Math.floor(s.d/7)))+' · 740–1 540 ₽':'Все недельные счета оплачены')+'</small>'+(s.queue.length?'<aside>'+s.queue.map(x=>'↳ День '+x.day+' · '+stories[x.id][0]).join('<br>')+'</aside>':'')+'<details><summary>Последние действия</summary>'+s.log.slice(0,5).join('<br>')+'</details>'
 let [n,t,...a]=fast?sprint():card(s),follow=s.queue.some(x=>x.day<=s.d)
 let html='<label>'+(fast?'ТРИ ДНЯ ДО ЗАРПЛАТЫ · '+s.d+'/3':['УТРО · РАЦИОН',follow?'ПРОДОЛЖЕНИЕ ИСТОРИИ':'ДЕНЬ · СОБЫТИЕ','ВЕЧЕР · ПЛАНЫ'][s.p])+'</label><h2>'+n+'</h2><p>'+t+'</p>'+a.map((o,i)=>'<button class=pick onclick="step('+i+')"><b>'+o.n+'</b><small>'+effect(o)+(!fast&&s.p===2&&i===2?' · плюс случайно 0, 450 или 900 ₽':'')+(o.q&&o.q!=='laptop'?' · продолжение через '+o.delay+' дн.':'')+'</small></button>').join('')+'<aside>'+(s.log.slice(0,2).join('<br>')||'У всех одинаковый старт. Сравните очки в финале!')+'</aside>'
 if(s.end&&p===0){draw();result();return}
@@ -90,29 +90,116 @@ if(p===3)html='<h2>Правила и баланс</h2><p>Старт 12 000 ₽. 
 $('panel').innerHTML=html;draw()
 }
 function calc(){$('res').innerHTML=test().map(([w,b],i)=>'<aside>'+['Мультиварка + выгул','Велосипед + доставка','Ноутбук + фриланс','Без покупок и смен'][i]+'<br>Побед '+w+'/500 · Средний остаток победителей '+rub(b)+'</aside>').join('')}
-function draw(){
-let c=$('room').getContext('2d'),r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)},D='#392942',L='#ffcb85',T='#4e7477',O='#eb8541',z=Math.floor(Date.now()/500)%2
-r(0,0,180,78,['#efb282','#d88d79','#96637a'][s.p]||'#886279')
-for(let i=0;i<180;i+=8)r(i,0,1,58,'#66334822')
-r(0,57,180,21,'#955751');for(let i=57;i<78;i+=6)r(0,i,180,1,'#653d50')
-r(11,5,51,40,D);r(13,7,47,35,['#97c6d6','#f29c82','#544d81'][s.p]||T);r(43,11,8,8,L)
-for(let i=0;i<7;i++){let y=21+i*7%11;r(14+i*6,y,6,42-y,'#595478');r(16+i*6,y+2,2,3,L)}
-r(35,6,2,37,D);r(11,22,50,2,D);r(7,42,59,3,L)
-for(let x of [7,56]){r(x,4,9,37,'#a64460');r(x+3,4,3,36,'#d76668');r(x,26,9,3,L)}
-r(70,7,22,17,D);r(72,9,18,13,L);r(75,12,12,8,T);r(81,12,4,4,O)
-r(115,17,50,3,D);for(let i=0;i<7;i++)r(119+i*5,6+i%3,4,11-i%3,[T,O,L][i%3])
-r(42,62,99,13,'#c87362');r(46,64,91,9,L);r(48,65,87,7,'#ba5960')
-r(66,33,57,29,D);r(68,35,53,24,T);r(64,46,61,13,D);r(66,47,57,9,'#73a599')
-r(83,38,19,17,D);r(85,39,15,12,'#d76151');r(84,23,17,16,D);r(87,28,13,10,'#ffc397');r(90,31,2,2,D);r(97,31,2,2,D);r(93,36,3,1,D)
-for(let x of [84,96])r(x,51,7,13,D)
-r(82,43,23,11,D);r(84,44,19,8,'#797696');r(92,46,4,3,L)
-r(140,46,32,4,D);for(let x of [142,167])r(x,50,3,14,D)
-r(150,29,2,17,D);r(144,26,14,9,L);r(142,33,18,3,'#fff0ae')
-r(161,39,7,7,L);r(163,34-z,2,3,'#ffe7c0')
-r(13,47,12,15,O);for(let i=0;i<4;i++)r(8+i*3,34+i*3,11,5,T)
-r(39,53,19,11,O);r(55,51+z*2,8,5,O);r(60,47+z*2,3,7,O)
-r(33,46,15,14,O);for(let x of [33,44])r(x,42,4,6,O);for(let x of [36,43])r(x,51,2,2+z,D);r(39,55,3,3,L);r(40,55,2,1,D);r(44,61,5,3,L)
+let audio,noise,enabled=read('peachAudio')===true,petUntil=0,mealUntil=0,catX=171,catY=158,choice=-1
+function soundBtn(){$('sound').textContent=enabled?'♫ Вкл':'♫ Выкл';$('sound').setAttribute('aria-pressed',String(enabled))}
+function tone(f,to,d=.18,g=.06,delay=0){
+ if(!audio||!enabled)return
+ let t=audio.currentTime+delay,o=audio.createOscillator(),v=audio.createGain()
+ o.type=f<100?'triangle':'sine';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(to,t+d)
+ v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.018);v.gain.exponentialRampToValueAtTime(.0001,t+d)
+ o.connect(v);v.connect(audio.destination);o.start(t);o.stop(t+d)
 }
+function boot(){try{if(!enabled)return
+ if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)()
+ let b=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate),a=b.getChannelData(0),last=0
+ for(let i=0;i<a.length;i++){last=.94*last+.06*(Math.random()*2-1);a[i]=last}
+ let src=audio.createBufferSource();noise=audio.createGain();noise.gain.value=0;src.buffer=b;src.loop=true;src.connect(noise);noise.connect(audio.destination);src.start()}
+ audio.resume()}catch{enabled=false;soundBtn()}}
+function toggleAudio(){enabled=!enabled;boot();if(!enabled&&audio)audio.suspend();soundBtn();tone(470,760);try{localStorage.setItem('peachAudio',JSON.stringify(enabled))}catch{}}
+function phase(){return home?2:s.end?3:fast?s.d-1:s.p===2&&s.d%2===0?3:s.p}
+function interact(i){
+ let box=$('hint');choice=-1
+ if(i===4||i===3){
+ if(i===4){petUntil=Date.now()+2600;for(let j=0;j<20;j++)tone(71,45,.14,.12,j*.085)}
+ else{mealUntil=Date.now()+4300;tone(670,920);tone(880,620,.25,.04,.16)}
+ box.innerHTML=i===4?'♥ Персик мурчит и щурится.':'Персик спешит к миске за лакомством.'
+ return}
+ let title=['Холодильник','Диван','Ноутбук'][i]
+ let text=['Утром здесь можно приготовить домашний обед.','Вечером здесь можно отдохнуть с Персиком.','Вечером можно взять заказ на фрилансе.'][i]
+ if(home||fast||s.end)text+=' Доступно в режиме «Полный месяц».'
+ else if(s.p===(i?2:0)){choice=i===2?2:0;let o=card(s)[choice+2];text='<button class=hot onclick="doAction()">'+o.n+' · '+effect(o)+(i===2?' + случайный доход':'')+'</button>'}
+ box.innerHTML='<b>'+title+'</b> · '+text;tone(390,510)
+}
+function doAction(){if(choice>=0&&!home&&!fast&&!s.end){let i=choice;choice=-1;step(i)}}
+function hit(e){let b=e.currentTarget.getBoundingClientRect(),x=(e.clientX-b.left)*320/b.width,y=(e.clientY-b.top)*240/b.height
+ if(Math.hypot(x-catX,y-catY)<25)interact(4)
+ else if(y>160&&x>100&&x<210)interact(3)
+ else if(x>202)interact(0)
+ else if(x<85)interact(2)
+ else interact(1)}
+const scene='<div class=apt><canvas id=room width=320 height=240 onclick="hit(event)" aria-label="Комната Персика"></canvas><span id=clock></span></div><div class=things>'+['Еда','Диван','Ноутбук','Миска','♥ Гладить'].map((n,i)=>'<button onclick="interact('+i+')">'+n+'</button>').join('')+'</div><div id=hint aria-live=polite>Нажми на Персика или предмет в комнате.</div>'
+function draw(){
+let cv=$('room'),c=cv.getContext('2d'),t=Date.now()/1000,P=phase(),rain=!home&&s.d%4===0
+$('clock').textContent=['07:30 · Утро','13:00 · День','18:47 · Закат','22:10 · Ночь'][P]+(rain?' · Дождь':'')
+if(noise)noise.gain.value=rain?.17:0
+let D='#382439',W='#ffe5af',O='#f58a39',R='#a74643',L='#ffc46e',B='#714052',G='#447165'
+let r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function poly(k,...a){c.fillStyle=k;c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fill()}
+function iso(x,y,w,h,z,k,l,b){let u=x+w,v=x-h
+poly(l,x,y,u,y+w/2,u,y+w/2+z,x,y+z);poly(b,x,y,v,y+h/2,v,y+h/2+z,x,y+z)
+poly(k,v,y+h/2,x,y,u,y+w/2,u-h,y+(w+h)/2)
+poly(b,v,y+h/2,u-h,y+(w+h)/2,u-h,y+(w+h)/2+z,v,y+h/2+z)
+poly(l,u,y+w/2,u-h,y+(w+h)/2,u-h,y+(w+h)/2+z,u,y+w/2+z)}
+function glow(x,y,w,color){let g=c.createRadialGradient(x,y,0,x,y,w);g.addColorStop(0,color);g.addColorStop(1,'#ffb04800');r(0,0,320,240,g)}
+r(0,0,320,240,'#19152b')
+iso(160,77,152,152,9,'#bf7854','#7b4250','#573244')
+for(let i=0;i<19;i++)for(let j=0;j<19;j++){let x=160+8*(i-j),y=77+4*(i+j);poly(['#c58459','#db9764','#bd724f','#e29c68'][(i*7+j*j+2*j)%4],x,y,x+8,y+4,x,y+8,x-8,y+4)}
+poly('#d1836a',8,153,160,77,160,1,8,77);poly('#ac6361',160,1,312,77,312,153,160,77)
+for(let i=0;i<150;i+=6){r(9+i,77-i/2,1,75,'#fead862e');r(161+i,2+i/2,1,75,'#71355133')}
+for(let i=0;i<152;i++){r(8+i,76-i/2,1,3,L);r(160+i,i/2,1,3,'#ea9d78')}
+for(let j=0;j<4;j++)iso(157,117+j*3,98-6*j,98-6*j,0,[D,L,R,'#803649'][j])
+for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++)if(Math.abs(i)+Math.abs(j)<5){let x=157+i*17,y=166+j*8;poly((i+j)%2?'#ba5850':'#dd9360',x-6,y,x,y-3,x+6,y,x,y+3)}
+c.save();c.transform(1,-.5,0,1,23,79)
+r(-4,-5,90,64,D);let sky=c.createLinearGradient(0,0,0,55);sky.addColorStop(0,['#f99088','#65b2d8','#9d6592','#27284b'][P]);sky.addColorStop(1,['#ffe398','#f7ddb3','#ff995b','#745584'][P]);r(0,0,82,54,sky)
+r(51,9,10,10,W);if(P===3)r(54,7,9,10,'#383258')
+for(let i=0;i<8;i++){let y=23+i*7%16;r(i*10,y,10,54-y,'#675376');for(let j=y+2;j<52;j+=5)r(i*10+3,j,3,3,(j+i)%3?L:'#a67585')}
+if(rain)for(let i=0;i<34;i++)r(i*13%81,(i*7+t*52)%50,1,4,'#fff9')
+for(let i of [0,39,80])r(i,0,3,54,W)
+r(-6,54,94,4,L);for(let i of [-5,74]){r(i,-4,12,56,R);r(i+3,-4,4,54,'#ec7561');r(i,30,12,3,L)}
+c.restore()
+function plant(x,y){r(x-5,y,11,9,R);r(x-6,y,13,3,O);for(let i=0;i<8;i++)r(x+Math.sin(i*4)*7-3,y-3-i*2,7,5,i%2?G:'#89a149')}
+plant(39,112);plant(143,81)
+iso(129,72,29,60,24,'#95a26d','#476151','#364544')
+iso(130,87,28,60,11,'#abb271',G,'#547564')
+iso(129,64,7,58,21,'#babe86','#778757',G)
+for(let x of [72,124])iso(x,94-(x-72)/2,26,7,19,'#cfb575',G,'#648454')
+for(let i=0;i<11;i++)r(83+i,96-i/2,1,21,i%4?R:W)
+let x=117,y=78+Math.round(Math.sin(t*2))
+r(x-10,y+17,10,19,D);r(x+5,y+18,9,19,D);r(x-9,y+33,12,5,W);r(x+6,y+34,12,5,W)
+r(x-12,y,24,21,'#255660');r(x-9,y,18,16,'#3c8280');r(x-7,y-14,17,16,'#ffaf79');r(x-11,y-20,20,10,D);r(x-7,y-23,12,6,D);r(x-10,y-12,5,7,D)
+for(let i of [-2,6])r(x+i,y-7,2,t%4<.22?1:3,D);r(x+2,y-2,4,1,D);r(x-8,y+9,20,5,'#ffc091')
+iso(206,39,34,22,65,'#ffe7ae','#ad8278','#ebbd92');r(193,71,3,15,B);for(let i=0;i<4;i++)r(200+i*4,62+i%2*13,5,6,[R,G,O,D][i])
+plant(215,46)
+iso(245,91,60,24,36,'#ffca88','#82444a','#b26850')
+for(let i=0;i<3;i++){iso(249+i*17,62+i*8.5,16,11,22,'#eca268','#814354','#ba6652');r(243+i*17,82+i*8,3,2,L)}
+iso(275,106,22,14,3,'#4e4143',D,D);r(266,97,12,15,W);r(265,96,14,3,R)
+for(let i=0;i<3;i++)r(269+Math.sin(t*3+i)*3,93-(t*9+i*4)%13,2,3,'#fff6')
+if(!fast&&!home&&has(s,0)){r(233,92,16,11,W);r(232,90,18,4,D);r(239,97,4,2,R)}
+for(let i of [28,62,81])r(i,144+(i-28)*.36,4,21,D)
+iso(43,116,43,23,6,'#efaa67','#98554c','#81424a')
+r(42,112,26,19,D);r(44,114,22,14,!home&&has(s,2)?'#8ddedf':'#9b789e');r(43,131,28,3,B);r(48,117,12,2,W);r(48,122,7,1,L)
+r(34,103,3,23,D);r(28,101,15,7,L);r(31,98,9,4,O)
+if(!home&&!fast&&has(s,5)){r(227,149,20,6,B);r(234,124,6,27,L);for(let i=0;i<8;i++)r(234,125+i*3,6,1,R)}
+r(0,0,320,240,['#ffdb7b12','#ffe1a007','#ff694123','#15195185'][P]);glow(74,76,108,P===3?'#7777ff30':'#ffb44c55');glow(36,109,55,'#ffcb6888');glow(267,105,44,'#ffd16466')
+r(141,185,24,6,D);r(143,181,20,8,'#8078ba');r(145,182,16,4,t*1000<mealUntil?O:D);r(151,187,4,2,W)
+let eat=t*1000<mealUntil,pet=t*1000<petUntil,cycle=t%18,walk=cycle<4||cycle>10&&cycle<14,sleep=cycle>=14&&!eat&&!pet
+let target=pet?catX:eat?173:cycle<4?171+cycle*10:cycle<10?211:cycle<14?211-(cycle-10)*10:171
+catX+=Math.sign(target-catX)*Math.min(3,Math.abs(target-catX));catY=161+(catX-171)*.16
+c.save();c.translate(Math.round(catX),Math.round(catY));c.scale(walk&&cycle<4&&!eat&&!pet?-1:1,1)
+r(-15,12,35,4,'#35193388')
+for(let i=0;i<13;i++)r(9+i,3+Math.sin(t*3+i*.3)*3-i*.5,5,5,i%5<2?'#ac4e28':O)
+let stride=walk&&!pet&&!eat?Math.sin(t*13)*2:0
+for(let i of [-10,6]){r(i,6,7,7,O);r(i+stride,11,7,3,W)}
+c.translate(0,sleep?6:Math.round(stride/2));r(-13,-6,26,15,D);r(-12,-7,24,15,O);r(-9,-9,17,3,O);for(let i of [1,6])r(i,-7,3,6,'#b65025')
+c.translate(-8,eat?6+Math.round(Math.sin(t*7)):pet?-3:0)
+for(let i of [-10,5]){r(i,-21,6,9,D);r(i+1,-19,4,7,'#f59664')}
+r(-11,-15,23,16,D);r(-10,-16,21,16,'#ffa349');r(-8,-2,16,5,W)
+for(let i of [-6,4])r(i,-10,3,sleep||pet||t%4<.22?1:4,D)
+r(-4,-5,10,5,W);r(-1,-6,4,2,B);for(let i of [-4,0,4])r(i,-16,2,4,'#b14b20')
+c.restore()
+if(pet||sleep){c.font='bold 14px sans-serif';c.fillStyle=pet?'#ff7b99':W;c.fillText(pet?'♥':'zZ',catX-6,catY-26+Math.sin(t*3)*2)}
+}
+
 const modeName=()=>fast?'Три дня до зарплаты':'Полный месяц'
 let fast=false,home=true,month,mini
 function read(k){try{return JSON.parse(localStorage.getItem(k))}catch{}}
@@ -128,7 +215,7 @@ function enter(short,again=false){
 function menu(){
  home=true;document.body.classList.add('home')
  $('tabs').innerHTML=''
- $('hud').innerHTML='<label>КВАРТИРА № 30 &nbsp; / &nbsp; 18:47</label><canvas id=room width=180 height=78></canvas><aside><b>Персик</b> · У нас два финансовых плана. В обоих есть корм?</aside>'
+ $('hud').innerHTML='<label>КВАРТИРА № 30</label>'+scene+'<aside><b>Персик</b> · У нас два финансовых плана. В обоих есть корм?</aside>'
  $('panel').innerHTML='<label>НОВАЯ ПАРТИЯ ИЛИ ПРОДОЛЖЕНИЕ</label><h2>Сколько до зарплаты?</h2>'+[mini,month].map((v,i)=>'<button class="pick mode '+(!i?'hot':'')+'" onclick="enter('+!i+')"><span>'+(!i?'03':'30')+'</span><b>'+(!i?'Три дня до зарплаты':'Полный месяц')+'</b><small>'+(!i?'847 ₽ · 3 решения · вызов другу':'12 000 ₽ · магазин и подработки')+'</small><strong>'+(v?v.end?'Итоги партии':'Продолжить · день '+v.d:'Начать')+' →</strong></button>').join('')+'<small>У каждого режима своё сохранение в этом браузере.</small>'
  draw()
 }
@@ -139,7 +226,7 @@ return [
 ['Миска с эхом','Персик сел в пустую миску. '+(a===2?'Соседка благодарит за билет и предлагает поделиться кормом.':'У магазина акция на большую пачку. Донести бы её до дома.'),A('Купить запас и вызвать такси',-620,6,9,35),A('Дойти до оптового склада',-270,-24,-7,30),a===2?A('Взять корм у соседки',0,0,8,22):A('Разнести листовки за корм',0,-16,-18,18)],
 ['Последняя смена','До полуночи нужно оплатить 640 ₽ за свет. Персик '+(b===0?'сыт и согласен подождать.':b===1?'спит на твоих кроссовках.':'ждёт тебя у двери.')+' Счёт уже включён в суммы ниже.',A('Остаться дома',-640,12,10),A('Развезти заказы',-80,-32,-14),A('Взять ночную смену',240,-42,-23)]
 ][s.d-1]}
-function step(i){
+function step(i){let before=s.b;
 if(!fast)play(s,i)
 else{
 let o=sprint()[2+i];s.path.push(i);s.b+=o.b
@@ -148,15 +235,15 @@ s.log.unshift('День '+s.d+' · '+o.n+' '+effect(o))
 if(s.d===3||!s.h||!s.m){s.end=!s.h?'Больничный':!s.m?'Нужен отпуск':s.b<0?'Банкрот':'Победа'}
 else{s.d++;s.p++}
 }
-show(0)}
+show(0);tone(s.b>before?770:355,s.b>before?1100:260);if(s.end)for(let [i,f] of (s.end==='Победа'?[440,554,660,880]:[440,330,220]).entries())tone(f,f,.32,.09,i*.14)}
 function score(){return s.end==='Победа'?Math.round(s.b/10)+s.h+s.m+s.f:0}
-function link(){return (location.protocol==='https:'?location.origin+location.pathname:'https://barsik-payday-62e518.richbasin64.chatgpt.site/')+(fast?'#three':'#month')}
+function link(){return (location.protocol==='https:'?location.origin+location.pathname:'https://stepan-games.github.io/payday-survival/')+(fast?'#three':'#month')}
 function lines(){
 let win=s.end==='Победа'
 return [modeName(),win?'Зарплата пришла!':s.end,win?(s.b<100?'На тоненького':s.h<25?'На последнем дыхании':s.m>70?'Душа компании':'Мастер экономии'):'До зарплаты не дотянул',rub(s.b)+'  •  '+score()+' очк.', 'Здоровье '+s.h+'   /   Настроение '+s.m,fast?(s.path.length>1?'Персик сыт и доволен':'Персик ждёт реванша'):'День '+s.d+' из 30 · Подработок '+s.jobs,'А ты справишься лучше?']}
 function result(){
 $('panel').innerHTML='<canvas id=poster width=880 height=810 aria-label="Итог партии"></canvas><div id=actions><button class=hot onclick="share()">Поделиться</button><button onclick="copyText()">Копировать</button><button onclick="png()">Скачать PNG</button></div><small role=status id=msg></small><button class=pick onclick="enter(fast,true)">Сыграть ещё раз ↻</button><button class=pick onclick="enter(!fast)">'+(fast?'Полный месяц':'Три дня до зарплаты')+' →</button><details><summary>Как считаются очки</summary>За победу складываются здоровье, настроение, сытость и округлённый остаток денег в десятках рублей. При проигрыше — 0. Сравнивай результаты одного режима.</details>'
-let c=$('poster').getContext('2d');c.fillStyle='#ffdc9e';c.fillRect(0,0,880,810);c.imageSmoothingEnabled=false;c.drawImage($('room'),0,145,880,290);c.textAlign='center'
+let c=$('poster').getContext('2d');c.fillStyle='#ffdc9e';c.fillRect(0,0,880,810);c.imageSmoothingEnabled=false;c.drawImage($('room'),0,40,320,160,0,145,880,290);c.textAlign='center'
 lines().forEach((v,i)=>{c.fillStyle=i===3?'#12685b':'#30223e';c.font='bold '+[31,55,36,55,32,32,38][i]+'px sans-serif';c.fillText(v,440,[49,116,492,563,622,675,762][i],835)})
 }
 function words(){return lines().join('\n')+'\n'+link()}
@@ -171,5 +258,5 @@ month=read('persik30')||read('barsik02');mini=read('persik3')
 if(month)month.log=month.log.map(x=>x.replaceAll('Барсик','Персик'))
 s=month||fresh()
 if(location.hash==='#three'||location.hash==='#month')enter(location.hash==='#three');else menu()
-setInterval(draw,500)
+soundBtn();document.addEventListener('click',e=>{if(e.target.id!=='sound'){boot();if(e.target.closest('button'))tone(530,410,.09,.028)}},true);setInterval(()=>{if(!document.hidden)draw()},65)
 </script></html>
