@@ -1,0 +1,175 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Дожить до зарплаты · Персик 0.3</title><style>
+*{box-sizing:border-box}body{margin:0;background:#19192d;color:#fff0d6;font:15px/1.45 system-ui}main{max-width:970px;margin:4vh auto;padding:16px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:clamp(20px,4vw,32px);letter-spacing:-1px;margin:0}small,label{color:#c3bad3;font-size:13px}label{color:#ffc474;font-weight:bold;letter-spacing:1px}button{background:#393652;color:inherit;font:inherit;border:1px solid #575372;border-radius:11px;padding:10px;cursor:pointer}button:hover,.on{background:#ffd085;color:#282236}button:hover small,.on small{color:#43304b}button:disabled{opacity:.55;pointer-events:none}nav{margin:16px 0}nav button{flex:1;font-size:14px;padding:9px 3px}article{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}section{background:#29283f;border:1px solid #45415d;border-radius:18px;padding:18px}canvas{width:100%;image-rendering:pixelated;border-radius:10px;display:block;margin:16px 0 0}.money{color:#9fe0bb;font-weight:850;font-size:26px}progress{width:100%;height:9px;accent-color:#ffc474}.stats{display:flex;gap:9px;margin-top:12px}.stats div{flex:1;font-size:12px}.stats b{float:right}aside{background:#201f34;padding:11px;border-radius:9px;color:#edcda3;font-size:13px;margin:9px 0}h2{font-size:23px;margin:7px 0}p{margin:6px 0 12px}.pick{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 15px}.pick small{display:block;margin-top:3px}summary{cursor:pointer}details{margin-top:12px}hr{border:0;border-top:1px solid #534960} @media(max-width:720px){article{display:block}section{padding:12px;margin-bottom:10px}main{margin:0 auto;padding:10px}canvas{max-height:145px}nav{margin:9px 0;gap:4px}nav button{font-size:12px}.pick{padding:9px}aside{margin:5px 0}h2{font-size:20px}}
+body{background:radial-gradient(ellipse at 30% 10%,#38304e,#161727 80%);min-height:100vh}main{max-width:1020px;margin:0 auto;padding-top:6vh}section{box-shadow:0 12px 30px #10112244;background:#26253d}button{transition:.16s;min-height:42px;font-weight:600}button:hover{transform:translateY(-2px)}.pick{border-bottom:3px solid #141429;padding:15px;margin-top:11px}.pick small{font-weight:400}.hot{background:#ffbb74;color:#2d2038}.hot small{color:#49354b}.mode span{font:bold 36px monospace;float:right;opacity:.5}.mode strong{display:block;margin-top:13px;font-size:13px}.mode b{font-size:19px}.mode{padding:20px;margin-bottom:15px}h2{font-size:26px;letter-spacing:-.7px}aside{padding:14px;line-height:1.55}.home #controls,.home nav{display:none}.home header{margin-bottom:26px}.home h1{font-size:clamp(28px,5vw,47px)}.home article{grid-template-columns:1.1fr 1fr}.home #hud{padding:0;border:none;overflow:hidden}.home canvas,#poster{margin:0}.home aside{margin:0;font-size:15px}#actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#actions button{flex:auto;font-size:13px}#msg{color:#99e3ba}#controls{display:flex;gap:6px}label{font-size:11px}progress{height:12px}summary{font-size:14px} @media(max-width:720px){main{padding-top:12px}#poster{max-height:none}#controls{flex-direction:column}#controls button{font-size:12px;padding:4px 9px;min-height:32px}.home header{margin-bottom:12px}.home canvas{max-height:none}.pick{padding:11px}h2{font-size:21px}.stats div{font-size:11px}aside{padding:9px}}</style><main><header><div><label>ПЕРСИК ТОЖЕ ХОЧЕТ ЕСТЬ · 0.3</label><h1>Дожить до зарплаты</h1></div><div id=controls><button onclick="menu()">Режимы</button> <button id=reset onclick="if(confirm('Заменить текущую партию?'))start()">↻ Заново</button></div></header><nav id=tabs></nav><article><section id=hud></section><section id=panel></section></article></main><script>
+const items=[['Мультиварка',1350,'Домашняя еда дешевле на 85 ₽'],['Велосипед',1650,'Курьер +135 ₽, на 4 меньше потерь здоровья'],['Ноутбук',1500,'Фриланс приносит ещё 310 ₽ даже при простое'],['Инструменты',790,'Особые решения при поломках и ремонте'],['Проездной',1100,'Быт дешевле на 60 ₽ со следующего утра'],['Когтеточка',690,'Отдых даёт ещё 4 настроения']]
+const A=(n,b=0,h=0,m=0,f=0,q='',delay=2)=>({n,b,h,m,f,q,delay})
+const stories={
+tap:['Сосед снизу','Капает кран. Сосед уже выбрал имя для нового озера.',A('Помочь с ремонтом',-250,-5,4,0,'order'),A('Вызвать сантехника',-650,0,6),A('Дотянуть до выходных',0,0,-3,0,'flood')],
+order:['Сарафанное радио','Кран больше не поёт. Сосед рекомендует тебя всему подъезду.',A('Взять заказ',850,-12,-6,0,'tip'),A('Взять пирог в благодарность',0,0,9,38)],
+tip:['Чаевые','Клиент прислал перевод с подписью «За тишину».',A('Оставить себе',240),A('Купить всем мороженое',0,0,13)],
+flood:['Большая вода','Кран решил стать фонтаном. Подъезд голосует против.',A('Оплатить ремонт',-900,0,-3),A('Чинить всю ночь',-150,-18,-12)],
+cat:['Персик в кадре','Персик уснул на клавиатуре и случайно начал эфир.',A('Смонтировать ролик',0,-6,3,0,'ad',3),A('Закрыть эфир и спать',0,7,3)],
+ad:['Письмо от бренда','Персику предлагают рекламу корма. Тебе предлагают держать камеру.',A('Согласиться',700,-6,0,0,'fans'),A('Взять продукты',0,0,8,45)],
+fans:['Фанаты Персика','Подписчики требуют второй сезон.',A('Снять продолжение',430,-9,-5),A('Устроить коту отпуск',0,4,12)],
+loan:['До пятницы','Друг просит в долг. На этот раз уточнил, до какой пятницы.',A('Одолжить',-800,0,5,0,'return',4),A('Помочь с переездом',0,-8,6,0,'dinner'),A('Отказать',0,0,-7)],
+return:['Друг вернулся','Деньги или старый ноутбук в счёт долга?',A('Забрать долг',800,0,5),A('Взять ноутбук',0,0,0,0,'laptop')],
+dinner:['Новоселье','Друг накрыл стол прямо на коробках.',A('Ужинать',0,4,12,40),A('Забрать контейнеры',300,0,0,20)],
+office:['Чужой отчёт','Начальник ищет добровольца. Все изучают потолок.',A('Поднять руку',0,-8,-6,0,'boss'),A('Уйти вовремя',0,4,3)],
+boss:['Премия на горизонте','В отчёте осталось поменять всё. Дедлайн вчера.',A('Закончить ночью',0,-13,-8,0,'bonus'),A('Сдать как есть',250,0,-5)],
+bonus:['Бухгалтерия','Премию согласовали. Можно обменять её на выходной.',A('Взять деньги',1350),A('Взять выходной',0,22,22)],
+seed:['Балконная ферма','На рынке продают рассаду. Персик уже подготовил удобрения.',A('Посадить зелень',-210,0,4,0,'crop',4),A('Купить салат',-90,0,0,22)],
+crop:['Первый урожай','Укроп занял весь балкон. Соседи предлагают открыть лавку.',A('Продать пучками',520,-4),A('Устроить пир',0,8,8,45)]
+}
+const groups=[
+['Сломался стул|Утюг дымит|Заело замок|Штора упала|Полка накренилась|Стиралка танцует|Засор в ванной|Скрип двери','Дом подаёт сигналы. Мастер готов приехать по цене небольшого отпуска.',A('Вызвать мастера',-690,0,4),A('Разобраться самому',-80,-10,-6)],
+['Обед отдела|Соседский пикник|Фестиваль сыра|Вечер пиццы|День пельменей|Бабушкин обед|Дачный шашлык|Лишний торт','На столе хватит еды на троих. Кот считает себя за двоих.',A('Скинуться на стол',-340,4,10,36),A('Помочь с посудой',0,-5,1,18)],
+['Переезд|Раздача листовок|Уборка двора|Работа на складе|Съёмки массовки|Ночная инвентаризация|Выставка собак|Ярмарка','Нужна ещё пара рук. Оплата сразу, спина отдельно.',A('Выйти на смену',470,-14,-8),A('Передохнуть',0,4,2)],
+['Караоке|Кино под звёздами|Стендап|Каток|Настолки|Концерт|Квест|Боулинг','Друзья говорят, что без тебя не начинают. Уже прислали счёт.',A('Присоединиться',-480,-2,19),A('Позвать домой',-140,-3,6),A('Выключить телефон',0,2,-7)],
+['Ливень|Снег в мае|Пробка|Последний автобус|Ремонт моста|Сломался лифт|Закрыли метро|Опоздание','До дома далеко. Водитель такси уже мысленно купил дачу.',A('Оплатить поездку',-410,5,3),A('Идти пешком',0,-7,-5,-9)],
+['Распродажа|Подписка|Новые кроссовки|Модная кружка|Игровая мышь|Аромат свечи|Книга про экономию|Редкий винил','До конца акции три минуты. Вчера тоже было три.',A('Купить',-520,0,15),A('Удалить из корзины',0,0,-4),A('Продать старые вещи',210,-3,-9)]
+]
+let base={}
+groups.forEach(([names,t,...a],i)=>names.split('|').forEach((n,j)=>{base[i+'-'+j]=[n,t,...a.map((o,k)=>({...o,b:o.b?o.b+Math.sign(o.b)*j*12:0,m:o.m+j%3-1}))]}))
+const shuffle=a=>{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fresh(){let deck=shuffle(Object.keys(base)).slice(0,30);shuffle(['tap','cat','seed','loan','office']).forEach((v,i)=>deck[i*5]=v);return {deck,b:12000,h:100,m:70,f:80,d:1,p:0,bag:[],queue:[],log:[],jobs:0,end:false}}
+const has=(s,i)=>s.bag.includes(i),clip=n=>Math.max(0,Math.min(100,n))
+function buy(s,i){if(s.end||has(s,i)||s.b<items[i][1])return;s.b-=items[i][1];s.bag.push(i);s.log.unshift('Куплено · '+items[i][0])}
+function dawn(s){let cost=has(s,4)?100:160;if(s.d%7===0){let bill=740+Math.floor(Math.random()*9)*100;cost+=bill;s.log.unshift(['','Связь','Корм','Коммуналка','Страховка'][s.d/7]+' −'+bill+' ₽')}s.b-=cost;s.log.unshift('День '+s.d+' · Расходы −'+cost+' ₽')}
+function key(s){return s.queue.find(x=>x.day<=s.d)?.id||s.deck[s.d-1]}
+function card(s){
+if(!s.p)return ['Что сегодня едим?','Выбери рацион на день. Ночью уйдёт 30 сытости.',A('Домашний обед',has(s,0)?-195:-280,0,2,34),A('Лапша',-130,0,-4,23),A('Доставка',-550,2,13,51),A('Пропустить',0,0,-6)]
+if(s.p===2)return ['Вечер свободен','Ночью −6 настроения. Если после ужина и ночного расхода сытость ниже 20, потеряешь 16 здоровья.',A('Отдых с Персиком',0,8,has(s,5)?15:11),A('Курьер',has(s,1)?695:560,has(s,1)?-10:-14,-8),A('Фриланс',has(s,2)?310:0,-9,-10),A('Выгул собак',370,-5,-2),A('Кино',-300,3,24)]
+let k=key(s),a=[...(stories[k]||base[k])]
+if(has(s,3)&&(k.startsWith('0-')||['tap','flood'].includes(k)))a.push(A('Инструменты · починить',0,-2,5,0,k==='tap'?'order':''))
+if(has(s,1)&&k.startsWith('4-'))a.push(A('В объезд на велосипеде',0,-2,3))
+if(has(s,0)&&k.startsWith('1-'))a.push(A('Принести свой плов',-65,1,9,26))
+if(has(s,2)&&k==='boss')a.push(A('Автоматизировать отчёт',0,-3,1,0,'bonus'))
+return a}
+function effect(a){return [[a.b,' ₽'],[a.h,' здор.'],[a.m,' настр.'],[a.f,' сыт.']].filter(x=>x[0]).map(([v,u])=>(v>0?'+':'')+v+u).join(' · ')}
+function play(s,i){
+if(s.end)return
+let a={...card(s)[i+2]},k=key(s)
+if(s.p===2){if(i===2)a.b+=Math.floor(Math.random()*3)*450;if(i>0&&i<4)s.jobs++}
+s.b+=a.b;for(let v of ['m','h','f'])s[v]=clip(s[v]+a[v])
+s.log.unshift(s.d+' · '+a.n+' '+effect(a))
+if(s.p===1){
+let ix=s.queue.findIndex(x=>x.day<=s.d)
+if(ix>=0)s.queue.splice(ix,1)
+if(a.q==='laptop'){if(has(s,2)){s.b+=900;s.log.unshift('Второй ноутбук продан за 900 ₽')}else{s.bag.push(2);s.log.unshift('Получен ноутбук')}}
+else if(a.q)s.queue.push({id:a.q,day:s.d+a.delay})
+if(s.queue.some(x=>x.day<=s.d))return
+if(ix>=0)return
+}
+if(++s.p===3){s.f=clip(s.f-30);s.m=clip(s.m-6);if(s.f<20){s.h=clip(s.h-16);s.log.unshift('Голод −16 здоровья')}
+s.end=s.b<0?'Банкрот':!s.m?'Нужен отпуск':!s.h?'Больничный':s.d===30?'Победа':''
+if(!s.end){s.d++;s.p=0;dawn(s)}}
+}
+function test(n=500){return [0,1,2,3].map(t=>{let wins=0,total=0
+for(let z=0;z<n;z++){let s=fresh();dawn(s);if(t<3)buy(s,t)
+while(!s.end){let i=0
+if(!s.p)i=s.f>60&&s.m>47&&t!==3?1:0
+else if(s.p===1){let opts=card(s).slice(2),best=-Infinity;opts.forEach((a,j)=>{let score=a.b+a.h*(s.h<40?54:15)+a.m*(s.m<44?42:16)+a.f*(s.f<50?8:1)+(a.q==='flood'?-800:a.q?390:0);if(score>best){best=score;i=j}})}
+else if(t!==3&&s.b<(31-s.d)*580&&s.h>32&&s.m>25)i=[3,1,2][t]
+play(s,i)}
+if(s.end==='Победа'){wins++;total+=s.b}}
+return [wins,Math.round(total/(wins||1))]})}
+const $=id=>document.getElementById(id),rub=x=>x.toLocaleString('ru')+' ₽'
+let s,page=0
+function start(){enter(fast,true)}
+function show(p=page){
+document.body.classList.remove('home');page=p;try{localStorage.setItem(fast?'persik3':'persik30',JSON.stringify(s))}catch{}
+$('tabs').innerHTML=(fast?['Игра','Дневник']:['Игра','Магазин','Дневник','Баланс']).map((x,j)=>{let i=fast?j*2:j;return '<button class="'+(p===i?'on':'')+'" onclick="show('+i+')">'+x+'</button>'}).join('')
+let left=31-s.d,limit=fast?3:30
+$('hud').innerHTML='<div class=line><b>День '+s.d+' / '+limit+'</b><span class=money>'+rub(s.b)+'</span></div><progress max='+limit+' value='+s.d+'></progress><div class=stats>'+['Здоровье','Настроение','Сытость'].map((n,i)=>{let v=[s.h,s.m,s.f][i];return '<div>'+n+' <b>'+v+'</b><progress style="accent-color:'+['#ff8985','#ffd780','#8ed8ac'][i]+'" max=100 value='+v+'></progress></div>'}).join('')+'</div><canvas id=room width=180 height=78></canvas><aside>Персик · '+(s.b<0?'До ночи надо выйти в плюс!':s.f<30?'Мой корм не трогай.':s.m<30?'Срочно гладь меня!':['Я тоже фрилансер. Сплю по заказу.','На корме не экономим. Это инвестиция.','Я проверил пакет. Там больше ничего.','Не буди меня до аванса.'][s.d%4])+'</aside><small>'+ (fast?'Нужны баланс ≥ 0, здоровье и настроение выше нуля. В финале спишут 640 ₽ за свет.':s.d<28?'Следующий счёт в день '+(7*(1+Math.floor(s.d/7)))+' · 740–1 540 ₽':'Все недельные счета оплачены')+'</small>'+(s.queue.length?'<aside>'+s.queue.map(x=>'↳ День '+x.day+' · '+stories[x.id][0]).join('<br>')+'</aside>':'')+'<details><summary>Последние действия</summary>'+s.log.slice(0,5).join('<br>')+'</details>'
+let [n,t,...a]=fast?sprint():card(s),follow=s.queue.some(x=>x.day<=s.d)
+let html='<label>'+(fast?'ТРИ ДНЯ ДО ЗАРПЛАТЫ · '+s.d+'/3':['УТРО · РАЦИОН',follow?'ПРОДОЛЖЕНИЕ ИСТОРИИ':'ДЕНЬ · СОБЫТИЕ','ВЕЧЕР · ПЛАНЫ'][s.p])+'</label><h2>'+n+'</h2><p>'+t+'</p>'+a.map((o,i)=>'<button class=pick onclick="step('+i+')"><b>'+o.n+'</b><small>'+effect(o)+(!fast&&s.p===2&&i===2?' · плюс случайно 0, 450 или 900 ₽':'')+(o.q&&o.q!=='laptop'?' · продолжение через '+o.delay+' дн.':'')+'</small></button>').join('')+'<aside>'+(s.log.slice(0,2).join('<br>')||'У всех одинаковый старт. Сравните очки в финале!')+'</aside>'
+if(s.end&&p===0){draw();result();return}
+if(p===1)html='<label>ПОКУПКИ НА ВЕСЬ МЕСЯЦ</label><h2>Магазин у дома</h2>Эффекты действуют автоматически.'+items.map(([n,c,t],i)=>'<button class=pick '+(s.end||has(s,i)||s.b<c?'disabled':'')+' onclick="buy(s,'+i+');show()"><b class=line>'+n+'<span>'+(has(s,i)?'✓ Есть':rub(c))+'</span></b><small>'+t+'</small></button>').join('')
+if(p===2)html='<h2>Дневник</h2><p>Инвентарь · '+(s.bag.map(i=>items[i][0]).join(', ')||'пусто')+'</p>'+s.log.map(x=>'<small>'+x+'</small><hr>').join('')
+if(p===3)html='<h2>Правила и баланс</h2><p>Старт 12 000 ₽. Доживи до конца 30-го дня с положительным здоровьем и настроением. Баланс проверяется ночью, ноль допустим.</p><p>Быт 160 ₽ в сутки. Раз в неделю дополнительный счёт 740–1 540 ₽. На домашней еде без покупок ожидаемые расходы за месяц 17 760 ₽ до событий. Дефицит 5 760 ₽.</p><p>Ночью −30 сытости и −6 настроения. Если после этого сытость ниже 20, здоровье −16.</p><h2>Симулятор</h2><p>По 500 партий. Первые три стратегии чередуют лапшу и домашнюю еду и работают при нехватке запаса. Четвёртая всегда обедает дома и отдыхает. События оцениваются по деньгам и состоянию героя.</p><button onclick="calc()">Сравнить стратегии</button><div id=res></div>'
+$('panel').innerHTML=html;draw()
+}
+function calc(){$('res').innerHTML=test().map(([w,b],i)=>'<aside>'+['Мультиварка + выгул','Велосипед + доставка','Ноутбук + фриланс','Без покупок и смен'][i]+'<br>Побед '+w+'/500 · Средний остаток победителей '+rub(b)+'</aside>').join('')}
+function draw(){
+let c=$('room').getContext('2d'),r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)},D='#392942',L='#ffcb85',T='#4e7477',O='#eb8541',z=Math.floor(Date.now()/500)%2
+r(0,0,180,78,['#efb282','#d88d79','#96637a'][s.p]||'#886279')
+for(let i=0;i<180;i+=8)r(i,0,1,58,'#66334822')
+r(0,57,180,21,'#955751');for(let i=57;i<78;i+=6)r(0,i,180,1,'#653d50')
+r(11,5,51,40,D);r(13,7,47,35,['#97c6d6','#f29c82','#544d81'][s.p]||T);r(43,11,8,8,L)
+for(let i=0;i<7;i++){let y=21+i*7%11;r(14+i*6,y,6,42-y,'#595478');r(16+i*6,y+2,2,3,L)}
+r(35,6,2,37,D);r(11,22,50,2,D);r(7,42,59,3,L)
+for(let x of [7,56]){r(x,4,9,37,'#a64460');r(x+3,4,3,36,'#d76668');r(x,26,9,3,L)}
+r(70,7,22,17,D);r(72,9,18,13,L);r(75,12,12,8,T);r(81,12,4,4,O)
+r(115,17,50,3,D);for(let i=0;i<7;i++)r(119+i*5,6+i%3,4,11-i%3,[T,O,L][i%3])
+r(42,62,99,13,'#c87362');r(46,64,91,9,L);r(48,65,87,7,'#ba5960')
+r(66,33,57,29,D);r(68,35,53,24,T);r(64,46,61,13,D);r(66,47,57,9,'#73a599')
+r(83,38,19,17,D);r(85,39,15,12,'#d76151');r(84,23,17,16,D);r(87,28,13,10,'#ffc397');r(90,31,2,2,D);r(97,31,2,2,D);r(93,36,3,1,D)
+for(let x of [84,96])r(x,51,7,13,D)
+r(82,43,23,11,D);r(84,44,19,8,'#797696');r(92,46,4,3,L)
+r(140,46,32,4,D);for(let x of [142,167])r(x,50,3,14,D)
+r(150,29,2,17,D);r(144,26,14,9,L);r(142,33,18,3,'#fff0ae')
+r(161,39,7,7,L);r(163,34-z,2,3,'#ffe7c0')
+r(13,47,12,15,O);for(let i=0;i<4;i++)r(8+i*3,34+i*3,11,5,T)
+r(39,53,19,11,O);r(55,51+z*2,8,5,O);r(60,47+z*2,3,7,O)
+r(33,46,15,14,O);for(let x of [33,44])r(x,42,4,6,O);for(let x of [36,43])r(x,51,2,2+z,D);r(39,55,3,3,L);r(40,55,2,1,D);r(44,61,5,3,L)
+}
+const modeName=()=>fast?'Три дня до зарплаты':'Полный месяц'
+let fast=false,home=true,month,mini
+function read(k){try{return JSON.parse(localStorage.getItem(k))}catch{}}
+function enter(short,again=false){
+ fast=short;home=false;s=fast?mini:month
+ if(!s||again){
+ s=fresh()
+ if(fast){Object.assign(s,{b:847,h:65,m:45,f:65,path:[],p:0});mini=s}
+ else{dawn(s);month=s}
+ }
+ show(0);window.scrollTo(0,0)
+}
+function menu(){
+ home=true;document.body.classList.add('home')
+ $('tabs').innerHTML=''
+ $('hud').innerHTML='<label>КВАРТИРА № 30 &nbsp; / &nbsp; 18:47</label><canvas id=room width=180 height=78></canvas><aside><b>Персик</b> · У нас два финансовых плана. В обоих есть корм?</aside>'
+ $('panel').innerHTML='<label>НОВАЯ ПАРТИЯ ИЛИ ПРОДОЛЖЕНИЕ</label><h2>Сколько до зарплаты?</h2>'+[mini,month].map((v,i)=>'<button class="pick mode '+(!i?'hot':'')+'" onclick="enter('+!i+')"><span>'+(!i?'03':'30')+'</span><b>'+(!i?'Три дня до зарплаты':'Полный месяц')+'</b><small>'+(!i?'847 ₽ · 3 решения · вызов другу':'12 000 ₽ · магазин и подработки')+'</small><strong>'+(v?v.end?'Итоги партии':'Продолжить · день '+v.d:'Начать')+' →</strong></button>').join('')+'<small>У каждого режима своё сохранение в этом браузере.</small>'
+ draw()
+}
+function sprint(){
+let [a,b]=s.path
+return [
+['Билет или деньги?','Друг вернул долг билетом на концерт. До выхода группы десять минут. У входа уже ждёт покупатель.',A('Продать билет',400,0,-18),A('Пойти на концерт',-160,-12,38),A('Отдать билет соседке',0,0,9)],
+['Миска с эхом','Персик сел в пустую миску. '+(a===2?'Соседка благодарит за билет и предлагает поделиться кормом.':'У магазина акция на большую пачку. Донести бы её до дома.'),A('Купить запас и вызвать такси',-620,6,9,35),A('Дойти до оптового склада',-270,-24,-7,30),a===2?A('Взять корм у соседки',0,0,8,22):A('Разнести листовки за корм',0,-16,-18,18)],
+['Последняя смена','До полуночи нужно оплатить 640 ₽ за свет. Персик '+(b===0?'сыт и согласен подождать.':b===1?'спит на твоих кроссовках.':'ждёт тебя у двери.')+' Счёт уже включён в суммы ниже.',A('Остаться дома',-640,12,10),A('Развезти заказы',-80,-32,-14),A('Взять ночную смену',240,-42,-23)]
+][s.d-1]}
+function step(i){
+if(!fast)play(s,i)
+else{
+let o=sprint()[2+i];s.path.push(i);s.b+=o.b
+for(let k of ['h','m','f'])s[k]=clip(s[k]+o[k])
+s.log.unshift('День '+s.d+' · '+o.n+' '+effect(o))
+if(s.d===3||!s.h||!s.m){s.end=!s.h?'Больничный':!s.m?'Нужен отпуск':s.b<0?'Банкрот':'Победа'}
+else{s.d++;s.p++}
+}
+show(0)}
+function score(){return s.end==='Победа'?Math.round(s.b/10)+s.h+s.m+s.f:0}
+function link(){return (location.protocol==='https:'?location.origin+location.pathname:'https://barsik-payday-62e518.richbasin64.chatgpt.site/')+(fast?'#three':'#month')}
+function lines(){
+let win=s.end==='Победа'
+return [modeName(),win?'Зарплата пришла!':s.end,win?(s.b<100?'На тоненького':s.h<25?'На последнем дыхании':s.m>70?'Душа компании':'Мастер экономии'):'До зарплаты не дотянул',rub(s.b)+'  •  '+score()+' очк.', 'Здоровье '+s.h+'   /   Настроение '+s.m,fast?(s.path.length>1?'Персик сыт и доволен':'Персик ждёт реванша'):'День '+s.d+' из 30 · Подработок '+s.jobs,'А ты справишься лучше?']}
+function result(){
+$('panel').innerHTML='<canvas id=poster width=880 height=810 aria-label="Итог партии"></canvas><div id=actions><button class=hot onclick="share()">Поделиться</button><button onclick="copyText()">Копировать</button><button onclick="png()">Скачать PNG</button></div><small role=status id=msg></small><button class=pick onclick="enter(fast,true)">Сыграть ещё раз ↻</button><button class=pick onclick="enter(!fast)">'+(fast?'Полный месяц':'Три дня до зарплаты')+' →</button><details><summary>Как считаются очки</summary>За победу складываются здоровье, настроение, сытость и округлённый остаток денег в десятках рублей. При проигрыше — 0. Сравнивай результаты одного режима.</details>'
+let c=$('poster').getContext('2d');c.fillStyle='#ffdc9e';c.fillRect(0,0,880,810);c.imageSmoothingEnabled=false;c.drawImage($('room'),0,145,880,290);c.textAlign='center'
+lines().forEach((v,i)=>{c.fillStyle=i===3?'#12685b':'#30223e';c.font='bold '+[31,55,36,55,32,32,38][i]+'px sans-serif';c.fillText(v,440,[49,116,492,563,622,675,762][i],835)})
+}
+function words(){return lines().join('\n')+'\n'+link()}
+async function copyText(){let m=$('msg');try{await navigator.clipboard.writeText(words());m.textContent='Результат и ссылка скопированы'}catch{prompt('Скопируй результат',words())}}
+function png(){let a=document.createElement('a');a.href=$('poster').toDataURL();a.download='persik.png';a.click()}
+async function share(){
+if(!navigator.share)return copyText()
+try{let data={text:words()},file=new File([await new Promise(r=>$('poster').toBlob(r))],'persik.png',{type:'image/png'})
+if(navigator.canShare?.({files:[file],text:data.text}))data.files=[file]
+await navigator.share(data)}catch(e){if(e.name!=='AbortError')await copyText()}}
+month=read('persik30')||read('barsik02');mini=read('persik3')
+if(month)month.log=month.log.map(x=>x.replaceAll('Барсик','Персик'))
+s=month||fresh()
+if(location.hash==='#three'||location.hash==='#month')enter(location.hash==='#three');else menu()
+setInterval(draw,500)
+</script></html>
